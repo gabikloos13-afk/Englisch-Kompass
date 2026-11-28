@@ -45,6 +45,20 @@ p:last-child,ul:last-child,ol:last-child{margin-bottom:0}
 .grid .card{margin:0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .lesson{max-width:850px}
+.rule-steps{margin:0;padding-left:22px}
+.rule-steps li+li{margin-top:10px}
+.sentence-rows{display:grid;gap:6px;margin:14px 0}
+.sentence-row{display:grid;grid-template-columns:8rem minmax(0,1fr) minmax(0,1.3fr);align-items:start;gap:6px 10px;border:1px solid transparent;border-radius:10px;padding:6px}
+.sentence-row.active{border-color:#7b9aca;background:white}
+.sentence-label{color:#35506b;font-weight:700;padding:5px;font-size:.9rem}
+.sentence-piece{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+.sentence-piece .token{padding:4px 6px}
+.reason-label{margin-top:14px}
+@media(max-width:650px){
+  .sentence-row{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:5px 7px}
+  .sentence-label{grid-column:1/-1;padding:0}
+  .sentence-piece .token{font-size:.94rem}
+}
 .lesson-block{margin-top:26px;scroll-margin-top:12px}
 .lesson-block .grid{margin-bottom:14px}
 .comparison .card p{margin-bottom:6px}
@@ -121,7 +135,7 @@ footer{color:var(--muted);font-size:.88rem;margin-top:18px}
   <p>Über Pläne und Absichten in der Zukunft sprechen.</p>
 </header>
 <ol class="path" aria-label="Denkweg">
-  <li>Plan erkennen</li><li>Person prüfen</li><li>Satz bilden</li><li>Kontrollieren</li>
+  <li>Bedeutung erkennen</li><li>Person prüfen</li><li>Grundform wählen</li><li>Satzart bauen</li>
 </ol>
 <nav class="tabs" aria-label="Themenbereiche">
   <a class="button" href="#lernen" data-page="lernen" aria-current="page">Lernen</a>
@@ -184,7 +198,7 @@ footer{color:var(--muted);font-size:.88rem;margin-top:18px}
         </article>
         <article class="card">
           <h4>Feste Verabredung · Present Progressive</h4>
-          <p lang="en-GB">She <span class="token be">is</span> <span class="token verb">playing</span> tennis with Mia tomorrow.</p>
+          <p lang="en-GB">She <span class="token be">is</span> <span class="token verb">playing</span> tennis tomorrow.</p>
           <p>Sie hat das Spiel für morgen mit Mia vereinbart.</p>
         </article>
       </div>
@@ -225,7 +239,17 @@ footer{color:var(--muted);font-size:.88rem;margin-top:18px}
       <button type="button" id="explore-mode" aria-pressed="true">Entdecken</button>
       <button type="button" id="build-mode" aria-pressed="false">Selbst bilden</button>
     </div>
-    <article class="card" id="explore">
+    <div id="explore">
+    <article class="card rule">
+      <h3>Dein Regelplan</h3>
+      <ol class="rule-steps">
+        <li><strong>Bedeutung</strong> · Was hat die Person vor?</li>
+        <li><strong>Person</strong> · <span lang="en-GB">Mia <span class="token be">is</span></span> → <span lang="en-GB">Mia and Ben <span class="token be">are</span></span>.</li>
+        <li><strong>Grundform</strong> · In beiden Sätzen folgt <span lang="en-GB"><span class="token fixed">going to</span> <span class="token verb">play</span></span>.</li>
+        <li><strong>Satzart</strong> · Aussage, Verneinung oder Frage? Vergleiche unten die Position von <span class="token be" lang="en-GB">am / is / are</span>.</li>
+      </ol>
+    </article>
+    <article class="card">
       <h3>Satz-Umbauwerkstatt</h3>
       <p>Wähle Person und Plan. Wechsle dann die Satzart.</p>
       <div class="grid">
@@ -238,14 +262,20 @@ footer{color:var(--muted);font-size:.88rem;margin-top:18px}
         <button type="button" data-kind="question" aria-pressed="false">Ja/Nein-Frage</button>
         <button type="button" data-kind="wh" aria-pressed="false">Wann-Frage</button>
       </div>
-      <div class="tokens" id="sentence" lang="en-GB" aria-live="polite"></div>
-      <p id="movement" class="muted"></p>
+      <div class="sentence-rows" id="sentence" aria-label="Satzarten im Vergleich"></div>
+      <p id="movement" class="muted" role="status"></p>
       <p id="short-answer" lang="en-GB" hidden></p>
       <div class="legend" aria-label="Satzbausteine">
         <span class="token">Person</span><span class="token be">Form von to be</span><span class="token fixed">Fester Baustein</span><span class="token verb">Grundform</span><span class="token shift">not oder Fragewort</span>
       </div>
     </article>
-    <div id="build" hidden></div>
+    </div>
+    <div id="build" hidden>
+      <h3>Zeitform wählen, schreiben und begründen</h3>
+      <div id="time-practice"></div>
+      <h3 class="lesson-block">Satzbau trainieren</h3>
+      <div id="build-tasks"></div>
+    </div>
     <a class="button next" href="#denkfallen">Weiter zu den Denkfallen →</a>
   </section>
   <section id="denkfallen" class="lesson" data-lesson hidden>
@@ -284,6 +314,10 @@ footer{color:var(--muted);font-size:.88rem;margin-top:18px}
       </div>
       <div id="plan-tasks"></div>
     </article>
+    <section class="lesson-block" aria-labelledby="transfer-title">
+      <h3 id="transfer-title">Zum Abschluss · Ohne Vorgabe</h3>
+      <div id="transfer"></div>
+    </section>
     <a class="button next" href="#lernjournal">Zum Lernjournal →</a>
   </section>
 </section>
@@ -482,11 +516,20 @@ let sentenceKind = kindButtons.some(button => button.dataset.kind === state.kind
 function explore() {
   const person = $('person').value;
   const action = $('action').value;
-  $('sentence').replaceChildren(...tokens(person, action, sentenceKind).map(([word, role]) => {
-    const span = document.createElement('span');
-    span.textContent = word;
-    if (role !== 'rest') span.className = 'token ' + role;
-    return span;
+  $('sentence').replaceChildren(...kindButtons.map(button => {
+    const kind = button.dataset.kind;
+    const row = element('div','','sentence-row');
+    row.classList.toggle('active', kind === sentenceKind);
+    const start = element('div','','sentence-piece');
+    const ending = element('div','','sentence-piece');
+    start.lang = ending.lang = 'en-GB';
+    let piece = start;
+    for (const [word, role] of tokens(person, action, kind)) {
+      if (role === 'fixed') piece = ending;
+      piece.append(element('span',word,role === 'rest' ? '' : 'token ' + role));
+    }
+    row.append(element('span', button.textContent,'sentence-label'),start,ending);
+    return row;
   }));
   const instructions = {
     statement:'Die Person bestimmt die Form von to be.',
@@ -543,12 +586,12 @@ const trapTasks = [
   {id:'trap-verb',prompt:'Wähle den Satz, der einen Plan ausdrückt und grammatisch stimmt.',choices:['She going to play tennis.','She is going to play tennis.','She is going to plays tennis.'],correct:1,hint:'Der Satz braucht is. Hinter going to bleibt play in der Grundform.',errors:['Zwischen she und going to fehlt die Form von to be.','','Hinter going to hat das Verb keine Endung -s.']},
   {id:'trap-not',prompt:'Wähle die Verneinung im Going-to Future.',choices:['He isn’t going to watch TV.','He doesn’t going to watch TV.','He not is going to watch TV.'],correct:0,hint:'Verneine is mit not oder der Kurzform isn’t.',errors:['','Doesn’t gehört hier nicht in den Satz. Verneine die Form von to be.','Setze not hinter is.']},
   {id:'trap-question',prompt:'Welche Form ist die normale Ja/Nein-Frage im Going-to Future?',choices:['Do they going to visit London?','Are going to they visit London?','Are they going to visit London?'],correct:2,hint:'Are steht vor they. Going to bleibt zusammen vor visit.',errors:['Die Frage beginnt mit der passenden Form von to be.','Setze they direkt hinter are.','']},
-  {id:'trap-repair',prompt:'Korrigiere den ganzen Satz.',clue:'Ella and Jack is going to making a cake.',answers:['Ella and Jack are going to make a cake.'],hint:'Prüfe beides. Wie viele Personen sind es? Welche Form braucht make nach going to?'},
+  {id:'trap-repair',prompt:'Korrigiere den ganzen Satz.',clue:'Ella and Jack is going to making a cake.',answers:['Ella and Jack are going to make a cake.'],repairSubject:'Ella and Jack',hint:'Prüfe beides. Wie viele Personen sind es? Welche Form braucht make nach going to?'},
   {id:'trap-short',prompt:'Welche bejahte Kurzantwort passt?',clue:'Are you going to join the club? (Du antwortest für dich allein.)',choices:['Yes, you are.','Yes, I’m.','Yes, I am.'],correct:2,hint:'Du antwortest mit I. Am bleibt in der bejahten Kurzantwort ausgeschrieben.',errors:['Antworte aus deiner Sicht mit I.','Schreibe am in der bejahten Kurzantwort aus.','']},
   {id:'trap-destination',prompt:'Wo sagt Ben ausdrücklich, was er vorhat?',choices:['Ben is going to the library.','Ben is going to read at the library.','Ben is reading at the library now.'],correct:1,hint:'Nach going to steht die Grundform read.',errors:['The library ist ein Ziel. Der Satz sagt, wohin Ben geht.','', 'Ben liest gerade. Der Satz beschreibt, was jetzt passiert.']},
   {id:'trap-two-go',prompt:'Korrigiere den Satz im Going-to Future. Ben hat vor, ins Kino zu gehen.',clue:'Ben is going to to the cinema.',answers:['Ben is going to go to the cinema.'],hint:'Das erste to gehört zum Zukunftsbaustein. Nach der Grundform steht to the cinema als Ziel.'},
   {id:'trap-do',prompt:'Welche Frage erkundigt sich nach einem Plan?',choices:['Does she do her homework after dinner?','Does she going to do her homework after dinner?','Is she going to do her homework after dinner?'],correct:2,hint:'Is leitet die Frage ein. Das do nach going to bedeutet „machen“.',errors:['Das ist eine Frage im Simple Present, etwa nach ihrer Gewohnheit.','Die Zukunftsfrage braucht is vor she. Do nach going to bleibt stehen.','']},
-  {id:'trap-same-time',prompt:'Beide Sätze spielen morgen. Welcher betont die feste Verabredung mit Mia?',choices:['They are meeting Mia at ten tomorrow.','They are going to meet Mia tomorrow.'],correct:0,hint:'Are meeting passt hier zur festen Verabredung. Die andere Form drückt ihre Absicht aus.',errors:['','Are going to meet sagt, was sie vorhaben. Tomorrow allein verrät nicht, ob schon etwas vereinbart wurde.']}
+  {id:'trap-same-time',prompt:'Beide Sätze spielen morgen. Welcher betont die feste Verabredung mit Mia?',choices:['They are meeting Mia tomorrow.','They are going to meet Mia tomorrow.'],correct:0,hint:'Are meeting passt hier zur festen Verabredung. Die andere Form drückt ihre Absicht aus.',errors:['','Are going to meet sagt, was sie vorhaben. Tomorrow allein verrät nicht, ob schon etwas vereinbart wurde.']}
 ];
 const mixedTasks = [
   {id:'mixed-context',prompt:'Wo passt ein Satz im Going-to Future am besten?',choices:['Noah hat vor, nach der Schule seine Oma zu besuchen.','Noah steht gerade vor Omas Haustür und klingelt.','Noah besucht seine Oma jeden Montag.'],german:true,correct:0,hint:'Noahs Absicht nach der Schule ist ein Plan. In den anderen Situationen geht es um gerade jetzt oder eine Gewohnheit.'},
@@ -559,6 +602,17 @@ const mixedTasks = [
   {id:'mixed-translation',prompt:'Übersetze. Wir haben vor, morgen einen Film anzuschauen.',answers:['We’re going to watch a film tomorrow.','Tomorrow, we’re going to watch a film.','We’re going to watch a movie tomorrow.','Tomorrow, we’re going to watch a movie.'],hint:'Überlege, welche Form zu we passt. Schreibe auch die Zeitangabe.'},
   {id:'mixed-negative',prompt:'Schreibe im Going-to Future, was der Hund nicht vorhat.',clue:'the dog · not sleep outside · tonight',answers:['The dog isn’t going to sleep outside tonight.','Tonight, the dog isn’t going to sleep outside.'],hint:'The dog steht im Singular. Negiere die passende Form.'},
   {id:'mixed-spot-verb',prompt:'Warum hat der erste Satz kein Going-to Future und der zweite schon? Erkläre auf Deutsch.',clue:'We are going to the park. / We are going to go to the park.',model:'Im ersten Satz nennt the park direkt das Ziel. Im zweiten folgt auf going to das Verb go in der Grundform. Der zweite Satz sagt ausdrücklich, was wir vorhaben.'}
+];
+const timeForms = ['Simple Present','Present Progressive','Going-to Future'];
+const timeTasks = [
+  {id:'time-plan',prompt:'Ben will morgen ein Plakat malen. Er erzählt, was er vorhat.',decision:2,answers:['Ben is going to paint a poster tomorrow.','Tomorrow, Ben is going to paint a poster.'],hint:'Drücke Bens Absicht aus.',reasonExample:'Ben erzählt, was er vorhat. Going-to Future drückt seine Absicht aus.'},
+  {id:'time-arrangement',prompt:'Ben hat mit Mia fest vereinbart, morgen ein Plakat zu malen. Hebe hervor, was für Ben schon feststeht.',decision:1,answers:['Ben is painting a poster tomorrow.','Tomorrow, Ben is painting a poster.'],alternatives:['Ben is going to paint a poster tomorrow.','Tomorrow, Ben is going to paint a poster.'],hint:'Beide Sätze können denselben Plan beschreiben. Gesucht ist die Form, die die Verabredung hervorhebt.',reasonExample:'Ben hat das Malen schon mit Mia vereinbart. Dafür passt das Present Progressive.'},
+  {id:'time-now',prompt:'Du siehst Ben gerade beim Malen. Sag auf Englisch, was er im Moment malt.',decision:1,answers:['Ben is painting a poster right now.','Ben is painting a poster now.','Ben is painting a poster at the moment.','Right now, Ben is painting a poster.'],hint:'Die Handlung läuft gerade.',reasonExample:'Ben malt in diesem Moment. Das Present Progressive beschreibt die laufende Handlung.'},
+  {id:'time-habit',prompt:'Ben malt jeden Freitag ein Plakat. Beschreibe seine Gewohnheit.',decision:0,answers:['Ben paints a poster every Friday.','Every Friday, Ben paints a poster.'],hint:'Es geht um eine Gewohnheit.',reasonExample:'Ben macht das regelmäßig. Dafür passt das Simple Present.'}
+];
+const transferTasks = [
+  {id:'transfer-new',prompt:'Ella hat vor, am Sonntag ihre Oma zu besuchen. Schreib einen englischen Satz, der Ellas Absicht ausdrückt.',answers:['Ella is going to visit her grandma on Sunday.','On Sunday, Ella is going to visit her grandma.','Ella is going to visit her grandmother on Sunday.','On Sunday, Ella is going to visit her grandmother.'],reasonExample:'Es geht um Ellas Absicht. Deshalb passt Going-to Future.'},
+  {id:'transfer-now',prompt:'Ella backt gerade einen Kuchen. Schreib einen englischen Satz, der sagt, was in diesem Moment passiert.',answers:['Ella is baking a cake right now.','Ella is baking a cake now.','Ella is baking a cake.','Ella is baking a cake at the moment.','Right now, Ella is baking a cake.','Ella is making a cake right now.','Ella is making a cake now.','Ella is making a cake.','Ella is making a cake at the moment.','Right now, Ella is making a cake.'],reasonExample:'Ella backt in diesem Moment. Das Present Progressive beschreibt die laufende Handlung.'}
 ];
 const writingTasks = [
   {id:'write-wh',prompt:'Frag Lucy direkt, was sie am Sonntag vorhat.',answers:['What are you going to do on Sunday?'],hint:'Du sprichst Lucy mit you an. Beginne die Frage mit What.'},
@@ -581,7 +635,7 @@ function clean(value) {
 function normal(value) {
   const text = clean(value).toLowerCase();
   return contractions.reduce((expanded,[pattern,replacement]) => expanded.replace(pattern,replacement), text)
-    .replace(/^(yes|no|tomorrow|this evening|tonight|after school|on saturday|on sunday), /,'$1 ')
+    .replace(/^(yes|no|tomorrow|this evening|tonight|after school|on saturday|on sunday|right now|every friday), /,'$1 ')
     .replace(/[.?!]$/,'').trim();
 }
 function writingFeedback(task, value) {
@@ -595,7 +649,7 @@ function writingFeedback(task, value) {
       return ['revise','Der Satzbau stimmt. Schreibe den Satz wie verlangt mit einer Kurzform.'];
     }
     const marks = [];
-    if (!/^[A-Z]/.test(typed) || /\bi\b/.test(typed) || ['Lucy','Ben','Jack','Ella','Saturday','Sunday','Grandma','TV'].some(name => new RegExp('\\b' + name.toLowerCase() + '\\b').test(typed))) {
+    if (!/^[A-Z]/.test(typed) || /\bi\b/.test(typed) || (/\bGrandma\b/.test(matching) && /\bgrandma\b/.test(typed)) || ['Lucy','Ben','Jack','Ella','Mia','Saturday','Sunday','Friday','TV'].some(name => new RegExp('\\b' + name.toLowerCase() + '\\b').test(typed))) {
       marks.push('die Großschreibung');
     }
     if (typed.at(-1) !== matching.at(-1)) marks.push(matching.endsWith('?') ? 'das Fragezeichen' : 'den Punkt am Satzende');
@@ -609,12 +663,24 @@ function writingFeedback(task, value) {
   if (/\bgoing\s+to\s+to\b/i.test(typed)) {
     return ['revise','Nach dem Zukunftsbaustein going to fehlt das Verb in der Grundform.'];
   }
-  for (const expected of task.answers) {
-    const baseVerb = normal(expected).match(/\bgoing to ([a-z]+)\b/)?.[1];
-    const typedVerb = normal(value).match(/\bgoing to ([a-z]+)\b/)?.[1];
-    if (baseVerb && typedVerb && [baseVerb+'s',baseVerb+'es',baseVerb+'ing',baseVerb.replace(/e$/, '')+'ing'].includes(typedVerb)) {
-      return ['revise','Nach going to steht das Verb in der Grundform. Prüfe die Endung von „' + typedVerb + '“.'];
+  const normalized = normal(value);
+  const issues = [];
+  if (task.repairSubject) {
+    const subject = task.repairSubject.toLowerCase();
+    const prefix = normalized.split(' going to ')[0];
+    if (prefix === subject || ['am','is','are'].some(form => prefix === subject + ' ' + form && form !== be(task.repairSubject))) {
+      issues.push(task.repairSubject + ' sind zwei Personen. Dazu passt are.');
     }
+  }
+  const typedVerb = normalized.match(/\bgoing to ([a-z]+)\b/)?.[1];
+  const wrongEnding = typedVerb && task.answers.some(expected => {
+    const verb = normal(expected).match(/\bgoing to ([a-z]+)\b/)?.[1];
+    return verb && [verb + 's',verb + 'es',verb + 'ing',verb.replace(/e$/, '') + 'ing'].includes(typedVerb);
+  });
+  if (wrongEnding) issues.push('Nach going to steht das Verb in der Grundform. Prüfe „' + typedVerb + '“.');
+  if (issues.length) return ['revise',issues.join(' ')];
+  if (task.alternatives?.some(expected => normal(expected) === normalized)) {
+    return ['revise','Dein Satz kann den Plan ausdrücken. Hebe in dieser Aufgabe hervor, dass es schon fest vereinbart ist.'];
   }
   return ['revise','Diese Antwort passt zu keiner hinterlegten Lösung. Prüfe Satzbau, Stichwörter und Bedeutung oder vergleiche deine Formulierung mit dem Beispielsatz.'];
 }
@@ -644,6 +710,23 @@ function makeTask(task) {
     form.append(clue);
   }
   const previous = typeof state[task.id] === 'string' ? state[task.id] : '';
+  let decision;
+  if (Number.isInteger(task.decision)) {
+    const label = element('label','1. Welche Zeitform passt zur Situation?');
+    label.htmlFor = inputId + '-decision';
+    decision = document.createElement('select');
+    decision.id = label.htmlFor;
+    const blank = element('option','Bitte wählen');
+    blank.value = '';
+    decision.append(blank);
+    timeForms.forEach((name,index) => {
+      const option = element('option',name);
+      option.value = String(index);
+      decision.append(option);
+    });
+    decision.value = state[task.id + '-decision'] ?? '';
+    form.append(label,decision);
+  }
   let answer;
   if (task.choices) {
     const group = element('fieldset','');
@@ -663,7 +746,7 @@ function makeTask(task) {
     form.append(group);
     answer = () => new FormData(form).get(inputId) ?? '';
   } else {
-    const label = element('label','Deine Antwort');
+    const label = element('label', decision ? '2. Dein englischer Satz' : 'Deine Antwort', decision ? 'reason-label' : '');
     label.htmlFor = inputId;
     const input = element(task.model ? 'textarea' : 'input','');
     if (!task.model) {
@@ -678,6 +761,16 @@ function makeTask(task) {
     answer = () => input.value;
     form.append(label,input);
   }
+  let reason;
+  if (task.reasonExample) {
+    const label = element('label', decision ? '3. Woran hast du deine Wahl erkannt?' : 'Warum passt deine Zeitform?', 'reason-label');
+    label.htmlFor = inputId + '-reason';
+    reason = element('textarea','');
+    reason.id = label.htmlFor;
+    reason.rows = 2;
+    reason.value = state[task.id + '-reason'] || '';
+    form.append(label,reason);
+  }
   const actions = element('div','','controls');
   const check = button(task.model ? 'Erklärung vergleichen' : 'Prüfen','primary');
   check.type = 'submit';
@@ -689,15 +782,22 @@ function makeTask(task) {
   actions.append(check,help,solution);
   const feedback = element('p','','status');
   feedback.setAttribute('role','status');
+  const rationale = reason ? element('p','','status') : null;
+  if (rationale) rationale.setAttribute('role','status');
   const model = element('p','','model');
   model.setAttribute('aria-live','polite');
   if (task.answers || task.after) model.lang = 'en-GB';
-  form.append(actions,feedback,model);
+  form.append(actions,feedback);
+  if (rationale) form.append(rationale);
+  form.append(model);
   form.addEventListener('input', () => {
     state[task.id] = answer();
+    if (decision) state[task.id + '-decision'] = decision.value;
+    if (reason) state[task.id + '-reason'] = reason.value;
     save();
     help.disabled = solution.disabled = true;
     status(feedback,'');
+    if (rationale) status(rationale,'');
     model.textContent = '';
   });
   form.addEventListener('submit', event => {
@@ -705,6 +805,14 @@ function makeTask(task) {
     const value = answer().trim();
     if (!value) {
       status(feedback,task.choices ? 'Wähle zuerst eine Antwort.' : 'Schreibe zuerst deine Antwort.');
+      return;
+    }
+    if (decision && !decision.value) {
+      status(feedback,'Wähle deine Zeitform.');
+      return;
+    }
+    if (reason && !reason.value.trim()) {
+      status(feedback,'Schreib kurz dazu, woran du deine Zeitform erkannt hast.');
       return;
     }
     if (task.choices) {
@@ -717,7 +825,12 @@ function makeTask(task) {
       model.textContent = task.model;
     } else {
       const [kind,message] = writingFeedback(task,value);
-      status(feedback,message,kind);
+      const decisionWrong = decision && Number(decision.value) !== task.decision;
+      const selectionFeedback = decisionWrong
+        ? 'Prüfe deine Auswahl. ' + task.hint + ' '
+        : decision ? 'Deine Auswahl passt zur Aufgabe. ' : '';
+      status(feedback,selectionFeedback + message,decisionWrong ? 'revise' : kind);
+      if (reason) status(rationale,'Vergleiche deine Begründung. ' + task.reasonExample);
       help.disabled = solution.disabled = false;
     }
   });
@@ -725,8 +838,7 @@ function makeTask(task) {
   solution.addEventListener('click', () => { model.textContent = task.answers[0]; });
   return form;
 }
-function startDeck(id, tasks) {
-  const mount = $(id);
+function startDeck(id, tasks, mount = $(id)) {
   const nav = element('div','','controls task-nav');
   const label = element('p','');
   label.setAttribute('aria-live','polite');
@@ -759,10 +871,12 @@ function startDeck(id, tasks) {
   next.addEventListener('click',() => move(1));
   render();
 }
-startDeck('build',buildTasks);
+startDeck('time-practice',timeTasks);
+startDeck('build',buildTasks,$('build-tasks'));
 startDeck('traps',trapTasks);
 startDeck('mixed',mixedTasks);
 startDeck('writing',writingTasks);
+startDeck('transfer',transferTasks);
 
 function planTask(person, day, action, negative) {
   const variants = {
