@@ -45,6 +45,11 @@ p:last-child,ul:last-child,ol:last-child{margin-bottom:0}
 .grid .card{margin:0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .lesson{max-width:850px}
+.lesson-block{margin-top:26px;scroll-margin-top:12px}
+.lesson-block .grid{margin-bottom:14px}
+.comparison .card p{margin-bottom:6px}
+.comparison .card p:last-child{margin-bottom:0}
+.comparison .card h4{font-size:1rem;margin-bottom:8px}
 .rule{background:var(--lavender);border-color:#cbb8e6}
 .tokens{padding:14px 0;gap:7px}
 .token{display:inline-block;border-radius:8px;padding:5px 9px;background:#eaf0f5;color:#243f59;font-weight:700}
@@ -155,11 +160,63 @@ footer{color:var(--muted);font-size:.88rem;margin-top:18px}
         <h3>Das kommt dazu</h3>
         <ul>
           <li><span class="token fixed" lang="en-GB">going to</span> zeigt zusammen mit <em>to be</em> und der Grundform, was jemand vorhat.</li>
-          <li><span lang="en-GB">“I’m going to play.”</span> bedeutet hier „Ich habe vor zu spielen.“</li>
-          <li>Zeitangaben wie <em lang="en-GB">tomorrow</em> zeigen, wann der Plan stattfinden soll.</li>
+          <li>Frag dich <strong>„Was hat die Person vor?“</strong> Die Antwort liefert das Verb.</li>
         </ul>
       </article>
     </div>
+    <section class="lesson-block" id="zeitformen" aria-labelledby="zeitformen-title">
+      <h3 id="zeitformen-title">Dasselbe Verb, vier Bedeutungen</h3>
+      <div class="grid comparison">
+        <article class="card">
+          <h4>Gewohnheit · Simple Present</h4>
+          <p lang="en-GB">She <span class="token verb">plays</span> tennis every Saturday.</p>
+          <p>Sie spielt jeden Samstag.</p>
+        </article>
+        <article class="card">
+          <h4>Gerade jetzt · Present Progressive</h4>
+          <p lang="en-GB">She <span class="token be">is</span> <span class="token verb">playing</span> tennis right now.</p>
+          <p>Sie spielt in diesem Moment.</p>
+        </article>
+        <article class="card">
+          <h4>Absicht · Going-to Future</h4>
+          <p lang="en-GB">She <span class="token be">is</span> <span class="token fixed">going to</span> <span class="token verb">play</span> tennis tomorrow.</p>
+          <p>Sie hat vor, morgen Tennis zu spielen.</p>
+        </article>
+        <article class="card">
+          <h4>Feste Verabredung · Present Progressive</h4>
+          <p lang="en-GB">She <span class="token be">is</span> <span class="token verb">playing</span> tennis with Mia tomorrow.</p>
+          <p>Sie hat das Spiel für morgen mit Mia vereinbart.</p>
+        </article>
+      </div>
+      <div class="card rule">
+        <ul>
+          <li><strong>Absicht</strong> · Was hat sie vor?</li>
+          <li><strong>Verabredung</strong> · Was ist schon vereinbart?</li>
+          <li>Beide Sätze können zum selben Plan passen. <em lang="en-GB">Tomorrow</em> nennt den Zeitpunkt. Was du betonen willst, hilft dir bei der Wahl.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="lesson-block" aria-labelledby="destination-title">
+      <h3 id="destination-title">Was hat sie vor? Wohin geht sie?</h3>
+      <div class="grid comparison">
+        <article class="card">
+          <h4>Was? · Ein Verb in der Grundform</h4>
+          <p lang="en-GB">She <span class="token be">is</span> <span class="token fixed">going to</span> <span class="token verb">watch</span> a film.</p>
+          <p>Sie hat vor, einen Film anzuschauen.</p>
+        </article>
+        <article class="card">
+          <h4>Wohin? · Ein Ziel</h4>
+          <p lang="en-GB">She <span class="token be">is</span> <span class="token verb">going</span> to <strong>the cinema</strong>.</p>
+          <p>Sie geht ins Kino. <em lang="en-GB">Going</em> bedeutet hier „gehen“.</p>
+        </article>
+      </div>
+      <div class="card rule">
+        <ul>
+          <li><strong>Beide zusammen</strong> · <span lang="en-GB">She is <span class="token fixed">going to</span> <span class="token verb">go</span> to the cinema.</span> Sie hat vor, ins Kino zu gehen.</li>
+          <li><strong>Auch <em lang="en-GB">be</em> und <em lang="en-GB">do</em> passen</strong> · <span lang="en-GB">I <span class="token be">am</span> <span class="token fixed">going to</span> <span class="token verb">be</span> at home.</span> · <span lang="en-GB">I <span class="token be">am</span> <span class="token fixed">going to</span> <span class="token verb">do</span> my homework.</span></li>
+        </ul>
+      </div>
+    </section>
     <a class="button next" href="#denkzentrale">Weiter zur Denkzentrale →</a>
   </section>
   <section id="denkzentrale" class="lesson" data-lesson hidden>
@@ -275,15 +332,11 @@ footer{color:var(--muted);font-size:.88rem;margin-top:18px}
   <h2>Was kennst du schon?</h2>
   <article class="card">
     <h3>Present Progressive und Going-to Future</h3>
-    <table>
-      <thead><tr><th scope="col">Gerade jetzt</th><th scope="col">Was jemand vorhat</th></tr></thead>
-      <tbody>
-        <tr lang="en-GB"><td>She is <strong>playing</strong> tennis.</td><td>She is <strong>going to play</strong> tennis.</td></tr>
-        <tr><td>Sie spielt gerade Tennis.</td><td>Sie hat vor, Tennis zu spielen.</td></tr>
-        <tr><td>am/is/are + Verb mit -ing</td><td>am/is/are + going to + Grundform</td></tr>
-      </tbody>
-    </table>
-    <a class="button" href="progressive.html#verbindungen">Present Progressive öffnen →</a>
+    <p>Vergleiche Gewohnheit, laufende Handlung, Absicht und feste Verabredung.</p>
+    <div class="controls">
+      <a class="button" href="#zeitformen">Zum Vergleich →</a>
+      <a class="button" href="progressive.html#verbindungen">Present Progressive öffnen →</a>
+    </div>
   </article>
   <div class="grid">
     <article class="card"><h3>To be</h3><p>Die Person bestimmt, ob <em lang="en-GB">am</em>, <em lang="en-GB">is</em> oder <em lang="en-GB">are</em> passt.</p><a class="button" href="tobe.html#lernen">To be öffnen →</a></article>
@@ -332,7 +385,9 @@ function renderLocation() {
   }
   const homework = fragment === 'hausaufgaben';
   const page = homework ? 'nachschlagen' : pages.includes(fragment) ? fragment : 'lernen';
-  const step = steps.includes(fragment) ? fragment : steps.includes(state.step) ? state.step : 'verstehen';
+  const step = fragment === 'zeitformen' ? 'verstehen'
+    : steps.includes(fragment) ? fragment
+    : steps.includes(state.step) ? state.step : 'verstehen';
   if (page === 'lernen') {
     state.step = step;
   }
@@ -361,18 +416,22 @@ window.addEventListener('hashchange', () => {
   if (location.hash === '#inhalt') return;
   renderLocation();
   const active = document.querySelector('[data-lesson]:not([hidden]) h2');
-  const visibleHeading = document.querySelector('[data-panel]:not([hidden]) > h2') || active;
+  const comparison = location.hash === '#zeitformen';
+  const visibleHeading = comparison ? $('zeitformen-title')
+    : document.querySelector('[data-panel]:not([hidden]) > h2') || active;
   if (visibleHeading) {
     visibleHeading.tabIndex = -1;
     visibleHeading.focus({preventScroll:true});
   }
-  window.scrollTo(0, 0);
+  if (comparison) $('zeitformen').scrollIntoView();
+  else window.scrollTo(0, 0);
 });
 $('homework').addEventListener('click', () => {
   location.hash = location.hash === '#hausaufgaben' ? (state.lastView || 'lernen') : 'hausaufgaben';
 });
 $('print').addEventListener('click', () => window.print());
 renderLocation();
+if (location.hash === '#zeitformen') requestAnimationFrame(() => $('zeitformen').scrollIntoView());
 
 function status(node, message, kind = '') {
   node.textContent = message;
@@ -485,7 +544,11 @@ const trapTasks = [
   {id:'trap-not',prompt:'Wähle die Verneinung im Going-to Future.',choices:['He isn’t going to watch TV.','He doesn’t going to watch TV.','He not is going to watch TV.'],correct:0,hint:'Verneine is mit not oder der Kurzform isn’t.',errors:['','Doesn’t gehört hier nicht in den Satz. Verneine die Form von to be.','Setze not hinter is.']},
   {id:'trap-question',prompt:'Welche Form ist die normale Ja/Nein-Frage im Going-to Future?',choices:['Do they going to visit London?','Are going to they visit London?','Are they going to visit London?'],correct:2,hint:'Are steht vor they. Going to bleibt zusammen vor visit.',errors:['Die Frage beginnt mit der passenden Form von to be.','Setze they direkt hinter are.','']},
   {id:'trap-repair',prompt:'Korrigiere den ganzen Satz.',clue:'Ella and Jack is going to making a cake.',answers:['Ella and Jack are going to make a cake.'],hint:'Prüfe beides. Wie viele Personen sind es? Welche Form braucht make nach going to?'},
-  {id:'trap-short',prompt:'Welche bejahte Kurzantwort passt?',clue:'Are you going to join the club? (Du antwortest für dich allein.)',choices:['Yes, you are.','Yes, I’m.','Yes, I am.'],correct:2,hint:'Du antwortest mit I. Am bleibt in der bejahten Kurzantwort ausgeschrieben.',errors:['Antworte aus deiner Sicht mit I.','Schreibe am in der bejahten Kurzantwort aus.','']}
+  {id:'trap-short',prompt:'Welche bejahte Kurzantwort passt?',clue:'Are you going to join the club? (Du antwortest für dich allein.)',choices:['Yes, you are.','Yes, I’m.','Yes, I am.'],correct:2,hint:'Du antwortest mit I. Am bleibt in der bejahten Kurzantwort ausgeschrieben.',errors:['Antworte aus deiner Sicht mit I.','Schreibe am in der bejahten Kurzantwort aus.','']},
+  {id:'trap-destination',prompt:'Wo sagt Ben ausdrücklich, was er vorhat?',choices:['Ben is going to the library.','Ben is going to read at the library.','Ben is reading at the library now.'],correct:1,hint:'Nach going to steht die Grundform read.',errors:['The library ist ein Ziel. Der Satz sagt, wohin Ben geht.','', 'Ben liest gerade. Der Satz beschreibt, was jetzt passiert.']},
+  {id:'trap-two-go',prompt:'Korrigiere den Satz im Going-to Future. Ben hat vor, ins Kino zu gehen.',clue:'Ben is going to to the cinema.',answers:['Ben is going to go to the cinema.'],hint:'Das erste to gehört zum Zukunftsbaustein. Nach der Grundform steht to the cinema als Ziel.'},
+  {id:'trap-do',prompt:'Welche Frage erkundigt sich nach einem Plan?',choices:['Does she do her homework after dinner?','Does she going to do her homework after dinner?','Is she going to do her homework after dinner?'],correct:2,hint:'Is leitet die Frage ein. Das do nach going to bedeutet „machen“.',errors:['Das ist eine Frage im Simple Present, etwa nach ihrer Gewohnheit.','Die Zukunftsfrage braucht is vor she. Do nach going to bleibt stehen.','']},
+  {id:'trap-same-time',prompt:'Beide Sätze spielen morgen. Welcher betont die feste Verabredung mit Mia?',choices:['They are meeting Mia at ten tomorrow.','They are going to meet Mia tomorrow.'],correct:0,hint:'Are meeting passt hier zur festen Verabredung. Die andere Form drückt ihre Absicht aus.',errors:['','Are going to meet sagt, was sie vorhaben. Tomorrow allein verrät nicht, ob schon etwas vereinbart wurde.']}
 ];
 const mixedTasks = [
   {id:'mixed-context',prompt:'Wo passt ein Satz im Going-to Future am besten?',choices:['Noah hat vor, nach der Schule seine Oma zu besuchen.','Noah steht gerade vor Omas Haustür und klingelt.','Noah besucht seine Oma jeden Montag.'],german:true,correct:0,hint:'Noahs Absicht nach der Schule ist ein Plan. In den anderen Situationen geht es um gerade jetzt oder eine Gewohnheit.'},
@@ -494,7 +557,8 @@ const mixedTasks = [
   {id:'mixed-meaning',prompt:'Welcher Satz beschreibt Ellas Absicht?',choices:['Ella is going to the park.','Ella is playing tennis now.','Ella is going to play tennis.'],correct:2,hint:'Im gesuchten Satz steht ein Verb in der Grundform direkt nach going to.'},
   {id:'mixed-own',prompt:'Erkläre auf Deutsch, was bei einer Ja/Nein-Frage mit am, is oder are passiert.',model:'Bei einer Ja/Nein-Frage rückt die Form von to be vor die Person. Going to und die Grundform bleiben zusammen.'},
   {id:'mixed-translation',prompt:'Übersetze. Wir haben vor, morgen einen Film anzuschauen.',answers:['We’re going to watch a film tomorrow.','Tomorrow, we’re going to watch a film.','We’re going to watch a movie tomorrow.','Tomorrow, we’re going to watch a movie.'],hint:'Überlege, welche Form zu we passt. Schreibe auch die Zeitangabe.'},
-  {id:'mixed-negative',prompt:'Schreibe im Going-to Future, was der Hund nicht vorhat.',clue:'the dog · not sleep outside · tonight',answers:['The dog isn’t going to sleep outside tonight.','Tonight, the dog isn’t going to sleep outside.'],hint:'The dog steht im Singular. Negiere die passende Form.'}
+  {id:'mixed-negative',prompt:'Schreibe im Going-to Future, was der Hund nicht vorhat.',clue:'the dog · not sleep outside · tonight',answers:['The dog isn’t going to sleep outside tonight.','Tonight, the dog isn’t going to sleep outside.'],hint:'The dog steht im Singular. Negiere die passende Form.'},
+  {id:'mixed-spot-verb',prompt:'Warum hat der erste Satz kein Going-to Future und der zweite schon? Erkläre auf Deutsch.',clue:'We are going to the park. / We are going to go to the park.',model:'Im ersten Satz nennt the park direkt das Ziel. Im zweiten folgt auf going to das Verb go in der Grundform. Der zweite Satz sagt ausdrücklich, was wir vorhaben.'}
 ];
 const writingTasks = [
   {id:'write-wh',prompt:'Frag Lucy direkt, was sie am Sonntag vorhat.',answers:['What are you going to do on Sunday?'],hint:'Du sprichst Lucy mit you an. Beginne die Frage mit What.'},
@@ -543,7 +607,14 @@ function writingFeedback(task, value) {
     return ['revise','Prüfe, welches Hilfsverb vor going to gehört.'];
   }
   if (/\bgoing\s+to\s+to\b/i.test(typed)) {
-    return ['revise','Prüfe das doppelte to.'];
+    return ['revise','Nach dem Zukunftsbaustein going to fehlt das Verb in der Grundform.'];
+  }
+  for (const expected of task.answers) {
+    const baseVerb = normal(expected).match(/\bgoing to ([a-z]+)\b/)?.[1];
+    const typedVerb = normal(value).match(/\bgoing to ([a-z]+)\b/)?.[1];
+    if (baseVerb && typedVerb && [baseVerb+'s',baseVerb+'es',baseVerb+'ing',baseVerb.replace(/e$/, '')+'ing'].includes(typedVerb)) {
+      return ['revise','Nach going to steht das Verb in der Grundform. Prüfe die Endung von „' + typedVerb + '“.'];
+    }
   }
   return ['revise','Diese Antwort passt zu keiner hinterlegten Lösung. Prüfe Satzbau, Stichwörter und Bedeutung oder vergleiche deine Formulierung mit dem Beispielsatz.'];
 }
